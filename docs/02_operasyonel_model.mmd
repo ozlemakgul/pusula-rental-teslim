@@ -1,0 +1,111 @@
+erDiagram
+    customer ||--o{ rental : ""
+    category ||--o{ rental : ""
+    branch ||--o{ rental : "alış ve dönüş"
+    vehicle |o--o{ rental : ""
+    rental ||--o{ rental_extra : ""
+    extra ||--o{ rental_extra : ""
+    rental ||--o{ payment : ""
+    category ||--|{ category_price : ""
+    category ||--o{ vehicle_model : ""
+    vehicle_model ||--o{ vehicle : ""
+    vehicle ||--|{ vehicle_home : ""
+    branch ||--o{ vehicle_home : ""
+    vehicle ||--o{ maintenance : ""
+    load_log ||--o{ rental : ""
+    load_log ||--o{ rejected_rental : ""
+    load_log {
+        timestamp export_at PK
+        timestamp last_booking_at
+    }
+    branch {
+        int branch_id PK
+        varchar name UK
+        varchar city
+    }
+    category {
+        int category_id PK
+        varchar name UK
+    }
+    category_price {
+        int category_id PK, FK
+        date valid_from PK
+        numeric daily_rate
+    }
+    vehicle_model {
+        int model_id PK
+        varchar make
+        varchar name UK
+        int category_id FK
+    }
+    vehicle {
+        int vehicle_id PK
+        varchar plate UK
+        int model_id FK
+        int model_year
+        date in_fleet_since
+    }
+    vehicle_home {
+        int vehicle_id PK, FK
+        date valid_from PK
+        int branch_id FK
+    }
+    customer {
+        int customer_id PK
+        varchar driving_licence_no UK
+        varchar full_name
+        varchar email
+        varchar phone
+        varchar city
+        timestamp info_from
+    }
+    extra {
+        int extra_id PK
+        varchar name UK
+        numeric price_per_day
+    }
+    rental {
+        varchar rental_no PK
+        int customer_id FK
+        int category_id FK
+        int pickup_branch_id FK
+        int return_branch_id FK
+        int vehicle_id FK
+        varchar status
+        timestamp booked_at
+        numeric daily_rate
+        timestamp planned_pickup
+        timestamp planned_return
+        timestamp actual_pickup
+        timestamp actual_return
+        int km_out
+        int km_in
+        numeric total_amount
+        timestamp export_at FK
+    }
+    rental_extra {
+        varchar rental_no PK, FK
+        int extra_id PK, FK
+        numeric price_per_day
+    }
+    payment {
+        varchar payment_ref PK
+        varchar rental_no FK
+        timestamp paid_at
+        varchar method
+        numeric amount
+        varchar status
+    }
+    maintenance {
+        int vehicle_id PK, FK
+        date start_date PK
+        date end_date
+        varchar kind
+        numeric cost
+    }
+    rejected_rental {
+        varchar rental_no PK
+        timestamp export_at PK, FK
+        varchar reason
+        jsonb raw_row
+    }

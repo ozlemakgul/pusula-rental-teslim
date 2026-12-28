@@ -1,0 +1,22 @@
+name: pusula-rental
+services:
+  postgres:
+    image: postgres:16
+    container_name: pusula_postgres
+    environment:
+      POSTGRES_USER: pusula
+      POSTGRES_PASSWORD: pusula123
+      POSTGRES_DB: pusuladb
+    ports:
+      - "5434:5432"                       # 5433 w12 ödevinde kullanıldı
+    volumes:
+      - pgdata:/var/lib/postgresql/data   # veritabanının kendisi
+      - ./data:/data:ro                   # CSV dosyaları
+      - ./sql:/sql:ro                     # bizim yazacağımız SQL dosyaları
+    healthcheck:                          # "docker compose up -d --wait" bunu bekler
+      test: ["CMD-SHELL", "pg_isready -h localhost -U pusula -d pusuladb"]
+      interval: 2s
+      timeout: 3s
+      retries: 30
+volumes:
+  pgdata:

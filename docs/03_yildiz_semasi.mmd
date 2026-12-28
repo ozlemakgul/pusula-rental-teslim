@@ -1,0 +1,104 @@
+erDiagram
+    dim_customer ||--o{ fact_rental : ""
+    dim_category ||--o{ fact_rental : ""
+    dim_vehicle ||--o{ fact_rental : ""
+    dim_branch ||--o{ fact_rental : "2 rol: alış, dönüş"
+    dim_date ||--o{ fact_rental : "5 rol"
+    dim_extra ||--o{ fact_rental_extra : ""
+    dim_customer ||--o{ fact_rental_extra : ""
+    dim_vehicle ||--o{ fact_rental_extra : ""
+    dim_branch ||--o{ fact_rental_extra : ""
+    dim_date ||--o{ fact_rental_extra : "2 rol"
+    dim_vehicle ||--o{ fact_vehicle_day : ""
+    dim_date ||--o{ fact_vehicle_day : ""
+    dim_date {
+        int date_key PK
+        date full_date UK
+        int day_of_week
+        varchar day_name
+        int month_number
+        varchar month_name
+        char year_month
+        int quarter
+        int year
+        boolean is_weekend
+    }
+    dim_branch {
+        int branch_sk PK
+        int branch_nk UK
+        varchar branch_name
+        varchar city
+    }
+    dim_category {
+        int category_sk PK
+        int category_nk UK
+        varchar category_name
+    }
+    dim_extra {
+        int extra_sk PK
+        int extra_nk UK
+        varchar extra_name
+    }
+    dim_customer {
+        int customer_sk PK
+        int customer_nk UK
+        varchar driving_licence_no
+        varchar full_name
+        varchar email
+        varchar phone
+        varchar city
+    }
+    dim_vehicle {
+        int vehicle_sk PK
+        int vehicle_nk
+        varchar plate
+        varchar make
+        varchar model
+        int model_year
+        varchar category_name
+        varchar home_branch_name
+        varchar home_branch_city
+        date valid_from
+        date valid_to
+        boolean is_current
+    }
+    fact_rental {
+        varchar rental_no PK
+        int customer_sk FK
+        int category_sk FK
+        int vehicle_sk FK
+        int pickup_branch_sk FK
+        int return_branch_sk FK
+        int booked_date_key FK
+        int planned_pickup_date_key FK
+        int planned_return_date_key FK
+        int pickup_date_key FK
+        int return_date_key FK
+        varchar status
+        boolean is_one_way
+        boolean is_late
+        numeric daily_rate
+        int billed_days
+        numeric rental_amount
+        numeric extras_amount
+        numeric total_amount
+        int km_driven
+    }
+    fact_rental_extra {
+        varchar rental_no PK
+        int extra_sk PK, FK
+        int customer_sk FK
+        int vehicle_sk FK
+        int pickup_branch_sk FK
+        int pickup_date_key FK
+        int return_date_key FK
+        numeric price_per_day
+        int days
+        numeric amount
+    }
+    fact_vehicle_day {
+        int vehicle_nk PK
+        int date_key PK, FK
+        int vehicle_sk FK
+        varchar status
+    }

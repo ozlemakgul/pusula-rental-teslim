@@ -1,0 +1,12 @@
+erDiagram
+    CUSTOMER  ||--o{ RENTAL : "rezervasyon yapar"
+    CATEGORY  ||--o{ RENTAL : "rezerve edilir"
+    BRANCH    ||--o{ RENTAL : "alış şubesi"
+    BRANCH    ||--o{ RENTAL : "dönüş şubesi"
+    VEHICLE   |o--o{ RENTAL : "verilir"
+    RENTAL    }o--o{ EXTRA : "içerir"
+    RENTAL    ||--o{ PAYMENT : "ödenir"
+    CATEGORY  ||--|{ PRICE : "fiyat geçmişi"
+    CATEGORY  ||--o{ VEHICLE : "sınıflar"
+    BRANCH    }|--o{ VEHICLE : "ev şubesi, zamanla değişir"
+    VEHICLE   ||--o{ MAINTENANCE : "bakıma girer"
