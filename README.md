@@ -1,7 +1,5 @@
 # Pusula Araç Kiralama: Veri Modelleme
 
-VBO Data Engineering Bootcamp, Final Projesi 6.
-
 Pusula Araç Kiralama'nın eski programı sadece geniş CSV dosyaları verebiliyor. Bu projede o dosyalardan önce temiz bir **operasyonel veritabanı** (3NF), sonra onun üstüne bir **veri ambarı** (yıldız şeması) kurdum. İki günün verisi aynı SQL dosyalarıyla yükleniyor ve bütün sonuçlar proje metnindeki sayılarla aynı.
 
 ```
